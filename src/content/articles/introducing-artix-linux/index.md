@@ -1,5 +1,5 @@
 ---
-title: "Artix LinuxというOSが存在する話"
+title: "Artix Linuxというものが存在する話"
 description: "systemdに依存しないArch Linux系ディストリビューション、Artix Linuxを実際に使ってた。"
 pubDate: 2026-12-02
 order: 4
@@ -75,7 +75,6 @@ systemd でいう `systemctl` に相当するコマンドだと思えば分か�
 |Init|dinit|
 |アーキテクチャ|x86_64|
 |カーネル|Linux 7.3.6-artix1-1|
-|WM|sway|
 
 カーネル情報は、こんな感じです
 
