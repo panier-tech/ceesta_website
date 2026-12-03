@@ -53,5 +53,5 @@ draft: false
 
 `.github/workflows/deploy.yml` は `main` への push でビルドと Pages デプロイを行います。GitHub リポジトリの Settings → Pages で Build and deployment の Source を GitHub Actions にしてください。Actions 実行に Pages write と `id-token` 発行が許可されていることも確認します。
 
-サイトは `https://ceesta.net` を設定済みです。独自ドメインを使う場合は GitHub Pages の Custom domain に `ceesta.net` を設定し、DNS を GitHub Pages に向けてください。プロジェクトサイトのサブパスで公開する場合は `astro.config.mjs` の `base` をリポジトリ名に合わせて設定してください。
+サイトは `https://ceesta.net` を設定済みです。独自ドメインを使う場合は GitHub Pages の Custom domain に使いたいドメインを設定し、DNS を GitHub Pages に向けてください。プロジェクトサイトのサブパスで公開する場合は `astro.config.mjs` の `base` をリポジトリ名に合わせて設定してください。
 
