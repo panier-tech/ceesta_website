@@ -93,3 +93,11 @@ p, ul, ol, blockquote, pre, table { margin-block: var(--space-paragraph); }
 }
 @media (max-width: 36rem) { .menu-trigger { top: 1.2rem; } .menu-links { padding-inline: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .menu-links, .menu-toggle-icon i { transition-duration: .01ms; } }
+
+/* Article videos */
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}
