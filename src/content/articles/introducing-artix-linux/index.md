@@ -1,6 +1,6 @@
 ---
 title: "Artix Linuxというものが存在する話"
-description: "systemdに依存しないArch Linux系ディストリビューション、Artix Linuxを実際に使ってた。"
+description: "systemdに依存しないArch Linux系ディストリビューション、Artix Linuxの紹介"
 pubDate: 2026-12-02
 order: 4
 tags:
@@ -21,7 +21,7 @@ Arch Linux について知っている人は多いと思いますが、Artix Lin
 
 ## Artix Linux とは？
 
-Artix Linux は、Arch Linux をベースとした Linux ディストリビューションです。
+Artix Linux は、Arch Linux をベースとした Linux ディストリビューションです。私はつい最近使い始めました。
 
 では、Arch Linux と何が違うのでしょうか。
 
