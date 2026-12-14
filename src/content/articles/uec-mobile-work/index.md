@@ -1,8 +1,7 @@
 ---
 title: "スマホだけでコンリテ・基礎プロの課題をやってみよう"
 description: "AndroidのTermuxとSSHを使って、電通大の共用サーバsolに接続し、スマホから課題の作成やファイル転送を行う方法を紹介します。"
-pubDate: 2026-12-02
-order: 5
+date: 2026-12-02
 tags:
   - Linux
   - Android

@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { sitePath } from '../lib/articles';
+import Base from '../layouts/Base.astro';
+import { HOME_CRUMB } from '../site.config';
 ---
-<BaseLayout title="ページが見つかりません | ceesta.net" description="お探しのページは見つかりませんでした。" canonicalPath="/404.html">
+<Base title="ページが見つかりません" description="お探しのページは見つかりませんでした。" canonicalPath="/404.html" crumbs={[HOME_CRUMB, { label: '404' }]}>
 	<h1>ページが見つかりません</h1>
 	<p>URLが変更されたか、ページが削除された可能性があります。</p>
-	<p><a href={sitePath('/')}>トップページへ戻る</a></p>
-</BaseLayout>
+	<p><a href="/">トップページへ戻る</a></p>
+</Base>

@@ -1,8 +1,7 @@
 ---
 title: "サンプル記事: Markdown の基本"
 description: "見出し、リスト、リンクなどの表示を確かめるための仮記事です。"
-pubDate: 2026-10-20
-order: 20
+date: 2026-10-20
 tags:
   - Markdown
   - 書き方

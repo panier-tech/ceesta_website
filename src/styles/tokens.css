@@ -10,6 +10,9 @@
 	--color-border: #e3e5e7;
 	--color-code-background: #f3f4f5;
 	--color-code-text: #27292c;
+	--color-menu-background: #fff;
+	--color-menu-text: #111;
+	--color-menu-border: #d9d9d9;
 	--content-width: 45rem;
 	--page-gutter: clamp(1.25rem, 5vw, 2rem);
 	--font-size-body: 1.0625rem;
@@ -30,4 +33,7 @@
 	--color-border: #383d43;
 	--color-code-background: #24282d;
 	--color-code-text: #e7e9ec;
+	--color-menu-background: var(--color-background);
+	--color-menu-text: var(--color-text);
+	--color-menu-border: var(--color-border);
 }

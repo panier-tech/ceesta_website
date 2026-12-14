@@ -1,9 +1,18 @@
 ---
-interface Props { pubDate: Date; updatedDate?: Date }
-const { pubDate, updatedDate } = Astro.props;
-const formatDate = (date: Date) => new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+interface Props {
+	date: Date;
+	updated?: Date;
+}
+
+const { date, updated } = Astro.props;
+// frontmatter の日付は時刻なしで UTC の 0 時として読まれるので、UTC のまま表示する
+const format = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long', timeZone: 'UTC' }).format;
 ---
 <div class="meta">
-	<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-	{updatedDate && <span>更新 <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></span>}
+	<time datetime={date.toISOString()}>{format(date)}</time>
+	{updated && <span>更新 <time datetime={updated.toISOString()}>{format(updated)}</time></span>}
 </div>
+
+<style>
+	.meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--color-muted); font-size: .88rem; }
+</style>

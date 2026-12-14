@@ -1,11 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
-import ArticleListItem from '../components/ArticleListItem.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { publicArticles } from '../lib/articles';
-const articles = publicArticles(await getCollection('articles'));
+import ArticleList from '../components/ArticleList.astro';
+import Base from '../layouts/Base.astro';
+import { getArticles } from '../lib/articles';
+import { SITE } from '../site.config';
+
+const articles = await getArticles();
 ---
-<BaseLayout title="ceesta.net" description="ceesta が学んだことや取り組んだことを記録するサイトです。">
-	<header class="page-intro"><h1>ceesta.net</h1><p>創る、繋げる。</p></header>
-	{articles.length > 0 ? <ul class="article-list">{articles.map((article) => <ArticleListItem article={article} />)}</ul> : <p>記事はまだありません。</p>}
-</BaseLayout>
+<Base description={SITE.description}>
+	<header class="page-intro">
+		<h1>{SITE.name}</h1>
+		<p>{SITE.tagline}</p>
+	</header>
+	<ArticleList articles={articles} />
+</Base>

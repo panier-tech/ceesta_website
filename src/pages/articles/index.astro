@@ -1,0 +1,14 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles } from '../../lib/articles';
+import { HOME_CRUMB } from '../../site.config';
+
+const articles = await getArticles();
+---
+<Base title="記事一覧" description="すべての記事の一覧です。" crumbs={[HOME_CRUMB, { label: '記事' }]}>
+	<header class="page-intro">
+		<h1>記事一覧</h1>
+	</header>
+	<ArticleList articles={articles} />
+</Base>

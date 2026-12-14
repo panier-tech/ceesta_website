@@ -1,0 +1,11 @@
+<script>
+	// コピーボタン自体は plugins/shiki-copy-button.ts がビルド時に挿入している
+	document.addEventListener('click', async (event) => {
+		const button = (event.target as Element).closest<HTMLButtonElement>('.copy-code');
+		const code = button?.closest('pre')?.querySelector('code');
+		if (!button || !code) return;
+		await navigator.clipboard.writeText(code.innerText);
+		button.textContent = 'コピーしました';
+		window.setTimeout(() => { button.textContent = 'コピー'; }, 1500);
+	});
+</script>

@@ -1,57 +1,78 @@
 # ceesta.net
 
-Astro で生成する ceesta の個人サイトです。記事は Markdown で管理し、GitHub Pages での公開を想定しています。
+Astro で生成する ceesta の個人サイトです。記事は Markdown で管理し、GitHub Pages で公開します。
 
 ## 必要な環境
 
 - Node.js 22.22 以降
 - npm
 
-## セットアップと確認
+> Astro は 6 系に固定しています。Astro 7 は AVX2 のない CPU（Sandy Bridge など）で `Illegal instruction` になります（#1）。
+
+## コマンド
 
 ```sh
 npm ci
-npm run dev
-```
-
-`http://localhost:4321/` を開きます。`npm run check` は Astro の型生成と Content Collections の同期・検証を行います。本番ビルドは次のコマンドで行います。
-
-```sh
-npm run check
-npm run build
+npm run dev      # http://localhost:4321/ （下書きも表示される）
+npm run check    # Content Collections の同期と TypeScript の型チェック
+npm run build    # dist/ に出力
 npm run preview
 ```
 
 ## 記事の追加
 
-`src/content/articles/` に `<slug>.md` を作ります。ファイル名が `/articles/<slug>/` の URL になります。
+`src/content/articles/<slug>/index.md` を作ります。フォルダ名がそのまま `/articles/<slug>/` の URL になります。画像や動画は同じフォルダに置き、相対パスで参照します。
 
-```yaml
+```text
+src/content/articles/
+└── my-article/
+    ├── index.md
+    ├── diagram.png
+    └── demo.mp4
+```
+
+```markdown
 ---
 title: "記事タイトル"
 description: "一覧に表示する短い紹介文。"
-pubDate: 2026-10-20
-updatedDate: 2026-10-20 # 任意
-order: 30
+date: 2026-12-14
+updated: 2026-12-20   # 任意
 tags:
   - Linux
-series: "シリーズ名" # 任意
-seriesOrder: 1 # series がある場合のみ
-draft: false
+priority: 0           # 任意。大きいほど一覧の上に出る
+draft: false          # true なら本番では出力しない
 ---
 
 ## はじめに
 
-本文を書きます。見出しは H2 から始めてください。
+本文は H2 から書き始めます。
+
+![図の説明](./diagram.png)
+![動画の説明](./demo.mp4)
 ```
 
-必須項目は `title`、`description`、`pubDate`、`order` です。`tags` は省略でき、既定値は空配列です。`order` の小さい記事が先に表示されます。同じ値の場合は公開日の新しい順、slug の昇順で並びます。下書きは `draft: true` にすると一覧と本番生成から除外されます。
+- 必須項目は `title`・`description`・`date` です。
+- 一覧は **`priority` の大きい順 → `date` の新しい順 → slug 順** に並びます。普段は `priority` を書かなくてよく、上に固定したい記事だけ `priority: 10` などとします。RSS は `priority` を無視して新着順です。
+- `.mp4`・`.webm`・`.mov` を画像記法で書くと `<video>` になります。
+- タグは `Artix Linux` → `/tags/artix-linux/` のように URL 化されます。表記ゆれで URL が衝突するとビルドが止まります。
 
-記事画像は `public/images/articles/<slug>/` に置き、本文では `/images/articles/<slug>/<ファイル名>` と参照します。意味のある代替テキストを付けてください。
+固定ページ（プロフィールなど）は `src/pages/*.md` に Markdown で書けます（`layout: ../layouts/MarkdownPage.astro`）。
 
-## GitHub Pages
+## 構成
 
-`.github/workflows/deploy.yml` は `main` への push でビルドと Pages デプロイを行います。GitHub リポジトリの Settings → Pages で Build and deployment の Source を GitHub Actions にしてください。Actions 実行に Pages write と `id-token` 発行が許可されていることも確認します。
+```text
+src/
+├── site.config.ts          サイト名・ナビゲーション・著者などの定数
+├── content.config.ts       記事の frontmatter スキーマ
+├── lib/articles.ts         記事・タグの取得と並び順
+├── plugins/                Markdown 拡張（動画、コードのコピーボタン）
+├── integrations/           記事フォルダの動画を配信・出力する
+├── components/  layouts/  pages/
+└── styles/                 tokens（色・余白） / base / prose（記事本文）
+```
 
-サイトは `https://ceesta.net` を設定済みです。独自ドメインを使う場合は GitHub Pages の Custom domain に使いたいドメインを設定し、DNS を GitHub Pages に向けてください。プロジェクトサイトのサブパスで公開する場合は `astro.config.mjs` の `base` をリポジトリ名に合わせて設定してください。
+コンポーネント固有のスタイルは各 `.astro` の `<style>` に書きます。色や余白は `src/styles/tokens.css` の CSS 変数を使います。
 
+## 公開
+
+`main` への push で `.github/workflows/deploy.yml` がビルドし、GitHub Pages にデプロイします。リポジトリの Settings → Pages で Source を GitHub Actions にしておきます。`sitemap-index.xml` と `rss.xml` も一緒に出力されます。

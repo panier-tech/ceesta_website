@@ -1,8 +1,7 @@
 ---
 title: "shapezで遊ぶ"
 description: "工場ゲームの shapez をプレイしてみての感想"
-pubDate: 2026-10-22
-order: 15
+date: 2026-10-22
 tags:
   - shapez
   - game

@@ -1,16 +1,24 @@
 ---
-import { getCollection } from 'astro:content';
-import ArticleListItem from '../../components/ArticleListItem.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { publicArticles, tagSlug, validateTagSlugs, sitePath } from '../../lib/articles';
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getTags } from '../../lib/articles';
+import { HOME_CRUMB } from '../../site.config';
+
 export async function getStaticPaths() {
-	const articles = publicArticles(await getCollection('articles'));
-	const tags = validateTagSlugs(articles);
-	return [...tags.entries()].map(([slug, name]) => ({ params: { tag: slug }, props: { name, articles: articles.filter((article) => article.data.tags.some((tag) => tagSlug(tag) === slug)) } }));
+	const tags = await getTags();
+	return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
 }
-const { name, articles } = Astro.props;
+
+const { tag } = Astro.props;
 ---
-<BaseLayout title={`${name} の記事 | ceesta.net`} description={`「${name}」タグの記事一覧です。`} canonicalPath={sitePath(`/tags/${Astro.params.tag}/`)} breadcrumbs={[{ label: 'HOME', href: sitePath('/') }, { label: 'タグ一覧', href: sitePath('/tags/') }, { label: name }]}>
-	<header class="page-intro"><h1>タグ: {name}</h1><p><a href={sitePath('/tags/')}>すべてのタグ</a></p></header>
-	<ul class="article-list">{articles.map((article) => <ArticleListItem article={article} />)}</ul>
-</BaseLayout>
+<Base
+	title={`${tag.name} の記事`}
+	description={`「${tag.name}」タグの記事一覧です。`}
+	crumbs={[HOME_CRUMB, { label: 'タグ一覧', href: '/tags/' }, { label: tag.name }]}
+>
+	<header class="page-intro">
+		<h1>タグ: {tag.name}</h1>
+		<p><a href="/tags/">すべてのタグ</a></p>
+	</header>
+	<ArticleList articles={tag.articles} />
+</Base>

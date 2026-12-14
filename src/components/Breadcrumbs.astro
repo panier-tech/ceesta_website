@@ -1,0 +1,25 @@
+---
+import type { Crumb } from '../site.config';
+
+interface Props {
+	crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+{crumbs.length > 0 && (
+	<nav class="breadcrumbs site-shell" aria-label="パンくずリスト">
+		<ol>
+			{crumbs.map((crumb) => (
+				<li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+			))}
+		</ol>
+	</nav>
+)}
+
+<style>
+	.breadcrumbs { padding-top: .75rem; font-size: .85rem; color: var(--color-muted); }
+	.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+	.breadcrumbs li + li::before { content: "/"; margin-right: .35rem; color: var(--color-muted); }
+	.breadcrumbs a { color: inherit; }
+</style>

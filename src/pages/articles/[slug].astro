@@ -1,13 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleSlug, publicArticles } from '../../lib/articles';
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { getArticles } from '../../lib/articles';
+
 export async function getStaticPaths() {
-	return Promise.all(publicArticles(await getCollection('articles')).map(async (article) => {
-		const { Content, headings } = await render(article);
-		return { params: { slug: articleSlug(article) }, props: { article, Content, headings } };
-	}));
+	const articles = await getArticles();
+	return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
-const { article, Content, headings } = Astro.props;
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
 ---
-<ArticleLayout article={article} Content={Content} headings={headings} />
+<Article article={article} headings={headings}>
+	<Content />
+</Article>

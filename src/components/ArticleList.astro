@@ -1,0 +1,32 @@
+---
+import { articleUrl, type Article } from '../lib/articles';
+import ArticleMeta from './ArticleMeta.astro';
+import TagList from './TagList.astro';
+
+interface Props {
+	articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+{articles.length > 0 ? (
+	<ul class="article-list">
+		{articles.map((article) => (
+			<li class="article-list-item">
+				<h2><a href={articleUrl(article)}>{article.data.title}</a></h2>
+				<p>{article.data.description}</p>
+				<ArticleMeta date={article.data.date} updated={article.data.updated} />
+				<TagList tags={article.data.tags} />
+			</li>
+		))}
+	</ul>
+) : <p>記事はまだありません。</p>}
+
+<style>
+	.article-list { margin: 0; padding: 0; list-style: none; }
+	.article-list-item { padding: 1.5rem 0; border-bottom: 1px solid var(--color-border); }
+	.article-list-item:first-child { border-top: 1px solid var(--color-border); }
+	.article-list-item h2 { margin: 0 0 .35rem; font-size: 1.25rem; }
+	.article-list-item h2 a { color: var(--color-text); }
+	.article-list-item p { margin: .35rem 0; }
+</style>

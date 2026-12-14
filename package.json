@@ -10,13 +10,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro sync",
+    "check": "astro sync && tsc --noEmit",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.8"
+    "@astrojs/markdown-remark": "^7.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^6.4.8",
+    "unist-util-visit": "^5.2.0"
   },
-  "overrides": {
-    "rolldown": "1.2.19"
+  "devDependencies": {
+    "@types/mdast": "^4.0.4",
+    "shiki": "^4.6.1",
+    "typescript": "^6.0.3"
   }
 }

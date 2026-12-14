@@ -1,8 +1,7 @@
 ---
 title: "電通大のいにしえのページを探す"
 description: "電通大の現在は使われていないページの紹介"
-pubDate: 2026-12-11
-order: 1
+date: 2026-12-11
 tags:
   - UEC
 draft: false

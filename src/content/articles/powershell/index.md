@@ -1,8 +1,7 @@
 ---
 title: "PowerShellを使う"
 description: "PowerShellをLinuxで使う。"
-pubDate: 2026-10-21
-order: 10
+date: 2026-10-21
 tags:
   - Shell
 draft: false

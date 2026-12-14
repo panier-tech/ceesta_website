@@ -1,8 +1,7 @@
 ---
 title: "shapezでMAMを作る"
 description: "私のMAMの説明"
-pubDate: 2026-11-02
-order: 15
+date: 2026-11-02
 tags:
   - shapez
   - game

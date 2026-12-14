@@ -1,8 +1,24 @@
 ---
-import { sitePath, tagSlug } from '../lib/articles';
-interface Props { tags: string[] }
-const { tags } = Astro.props;
+import { tagUrl } from '../lib/articles';
+import TagIcon from './TagIcon.astro';
+
+interface Props {
+	/** タグ名の配列。リンク先は tagUrl() で決まる。 */
+	tags: readonly string[];
+	/** タグ一覧ページ用。一覧そのものなので aria-label を付けない。 */
+	directory?: boolean;
+}
+
+const { tags, directory = false } = Astro.props;
 ---
-{tags.length > 0 && <ul class="tag-list" aria-label="タグ">
-	{tags.map((tag) => <li><a href={sitePath(`/tags/${tagSlug(tag)}/`)}><svg class="tag-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2h5l7 7-5 5-7-7V2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="5" r=".8" fill="currentColor"/></svg>{tag}</a></li>)}
-</ul>}
+{tags.length > 0 && (
+	<ul class:list={['tag-list', { 'tag-directory': directory }]} aria-label={directory ? undefined : 'タグ'}>
+		{tags.map((tag) => <li><a href={tagUrl(tag)}><TagIcon />{tag}</a></li>)}
+	</ul>
+)}
+
+<style>
+	.tag-list { display: flex; flex-wrap: wrap; gap: .25rem .85rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .9rem; }
+	.tag-list a { display: inline-flex; align-items: center; gap: .25rem; text-decoration: none; }
+	.tag-list a:hover { color: var(--color-link-hover); }
+</style>

@@ -1,3 +1,11 @@
+---
+import { SITE } from '../site.config';
+---
 <footer class="site-footer">
-	<div class="site-shell"><p>© {new Date().getFullYear()} ceesta</p></div>
+	<div class="site-shell"><p>© {new Date().getFullYear()} {SITE.author}</p></div>
 </footer>
+
+<style>
+	.site-footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .9rem; }
+	.site-footer p { margin: 0; }
+</style>

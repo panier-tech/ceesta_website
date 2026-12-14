@@ -1,0 +1,32 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+{items.length > 0 && (
+	<nav class="table-of-contents" aria-label="目次">
+		<strong>目次</strong>
+		<ol>
+			{items.map((heading) => (
+				<li class:list={{ nested: heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+			))}
+		</ol>
+	</nav>
+)}
+
+<style>
+	.table-of-contents { position: sticky; top: 1rem; grid-column: 2; grid-row: 2; font-size: .9rem; line-height: 1.5; }
+	.table-of-contents ol { margin: .5rem 0; padding-left: 1.2rem; }
+	.table-of-contents li { margin-block: .35rem; }
+	.table-of-contents li.nested { margin-left: .7rem; }
+	.table-of-contents a { color: var(--color-muted); text-decoration: none; }
+	.table-of-contents a:hover { color: var(--color-link); text-decoration: underline; }
+
+	@media (max-width: 75rem) {
+		.table-of-contents { position: static; order: 1; padding: .8rem 1rem; border: 1px solid var(--color-border); }
+	}
+</style>

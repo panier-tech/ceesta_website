@@ -1,8 +1,7 @@
 ---
 title: "FreeBSDをQEMU/KVMの仮想マシンにインストールする"
 description: "Debian上のQEMU/KVMで、UEFIを使ったFreeBSDの仮想マシンを構築する手順。"
-pubDate: 2026-08-26
-order: 30
+date: 2026-08-26
 tags:
   - FreeBSD
   - QEMU

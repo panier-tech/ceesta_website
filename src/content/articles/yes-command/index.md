@@ -1,8 +1,7 @@
 ---
 title: "yesコマンドの無限の可能性を考える"
 description: "yesコマンドを使って、数列の計算や読み込みアニメーションを作ってみる。"
-pubDate: 2026-12-04
-order: 3
+date: 2026-12-04
 tags:
   - Linux
   - Shell

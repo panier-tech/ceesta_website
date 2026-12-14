@@ -1,0 +1,34 @@
+/* サイト全体の要素スタイル。コンポーネント固有のものは各 .astro の <style> に置く。 */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: var(--font-size-body);
+	line-height: var(--line-height-body);
+	text-size-adjust: 100%;
+}
+body { margin: 0; min-width: 20rem; }
+body.menu-is-open { overflow: hidden; }
+
+a { color: var(--color-link); text-decoration: none; }
+a:hover { color: var(--color-link-hover); }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+::selection { color: var(--color-selection-text); background: var(--color-selection); }
+img { max-width: 100%; height: auto; }
+button { color: inherit; font: inherit; }
+
+h1, h2, h3, h4 { line-height: 1.3; text-wrap: pretty; }
+h1 { font-size: clamp(2rem, 7vw, 2.65rem); letter-spacing: -.025em; }
+h2 { margin-top: var(--space-heading); font-size: 1.55rem; }
+h3 { margin-top: 1.7em; font-size: 1.25rem; }
+h4 { font-size: 1.08rem; }
+p, ul, ol, blockquote, pre, table { margin-block: var(--space-paragraph); }
+
+.site-shell { width: min(100% - 2 * var(--page-gutter), var(--content-width)); margin-inline: auto; }
+main { padding-block: clamp(2.5rem, 8vw, 4.5rem); min-height: 65vh; }
+
+.page-intro { margin-bottom: 2.5rem; }
+.page-intro p { color: var(--color-muted); }

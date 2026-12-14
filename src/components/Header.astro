@@ -1,46 +1,91 @@
 ---
-import { sitePath } from '../lib/articles';
+import { SITE } from '../site.config';
 ---
 <header class="site-header">
 	<div class="site-shell header-inner">
-		<a class="site-name" href={sitePath('/')}>ceesta.net</a>
+		<a class="site-name" href="/">{SITE.name}</a>
 		<div class="menu">
-			<button class="menu-trigger" type="button" aria-label="メニューを開く" aria-expanded="false"><span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+			<button class="menu-trigger" type="button" aria-label="メニューを開く" aria-expanded="false">
+				<span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+			</button>
 			<nav class="menu-links" aria-label="サイトメニュー">
-				<a href={sitePath('/')}><span class="menu-copy"><strong>HOME</strong><small>ホーム</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-				<a href={sitePath('/tags/')}><span class="menu-copy"><strong>TAGS</strong><small>タグ一覧</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-				<a href={sitePath('/about/')}><span class="menu-copy"><strong>ABOUT</strong><small>自己紹介</small></span><span class="menu-arrow" aria-hidden="true">↗</span></a>
-				<button class="theme-toggle" type="button" aria-pressed="false"><span class="menu-copy"><strong>THEME</strong><small>ダークモード</small></span></button>
+				{SITE.nav.map((item) => (
+					<a class="menu-item" href={item.href}>
+						<span class="menu-copy"><strong>{item.label}</strong><small>{item.caption}</small></span>
+						<span class="menu-arrow" aria-hidden="true">↗</span>
+					</a>
+				))}
+				<button class="menu-item theme-toggle" type="button" aria-pressed="false">
+					<span class="menu-copy"><strong>THEME</strong><small>ダークモード</small></span>
+				</button>
 			</nav>
 		</div>
 	</div>
 </header>
+
 <script>
-	const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
-	function updateThemeButton() {
-		const dark = document.documentElement.dataset.theme === 'dark';
-		if (toggle) { toggle.setAttribute('aria-pressed', String(dark)); const label = toggle.querySelector('small'); if (label) label.textContent = dark ? 'ライトモード' : 'ダークモード'; }
+	const root = document.documentElement;
+	const menu = document.querySelector<HTMLElement>('.menu')!;
+	const menuButton = menu.querySelector<HTMLButtonElement>('.menu-trigger')!;
+	const themeButton = menu.querySelector<HTMLButtonElement>('.theme-toggle')!;
+
+	function renderTheme() {
+		const dark = root.dataset.theme === 'dark';
+		themeButton.setAttribute('aria-pressed', String(dark));
+		themeButton.querySelector('small')!.textContent = dark ? 'ライトモード' : 'ダークモード';
 	}
-	updateThemeButton();
-	toggle?.addEventListener('click', () => {
-		const dark = document.documentElement.dataset.theme !== 'dark';
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-		localStorage.setItem('theme', dark ? 'dark' : 'light');
-		updateThemeButton();
+
+	function setMenuOpen(open: boolean) {
+		menu.classList.toggle('is-open', open);
+		menuButton.setAttribute('aria-expanded', String(open));
+		menuButton.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+		document.body.classList.toggle('menu-is-open', open);
+	}
+
+	themeButton.addEventListener('click', () => {
+		const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = theme;
+		try { localStorage.setItem('theme', theme); } catch {}
+		renderTheme();
 	});
-	const menu = document.querySelector<HTMLElement>('.menu');
-	const menuButton = menu?.querySelector<HTMLButtonElement>('.menu-trigger');
-	function setMenuOpen(isOpen: boolean) {
-		menu?.classList.toggle('is-open', isOpen);
-		menuButton?.setAttribute('aria-expanded', String(isOpen));
-		menuButton?.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
-		document.body.classList.toggle('menu-is-open', isOpen);
-	}
-	menuButton?.addEventListener('click', () => setMenuOpen(menu?.classList.contains('is-open') !== true));
+	menuButton.addEventListener('click', () => setMenuOpen(!menu.classList.contains('is-open')));
+	menu.querySelectorAll('.menu-links a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && menu?.classList.contains('is-open')) setMenuOpen(false);
+		if (event.key === 'Escape' && menu.classList.contains('is-open')) setMenuOpen(false);
 	});
-	menu?.querySelectorAll<HTMLAnchorElement>('.menu-links a').forEach((link) => {
-		link.addEventListener('click', () => setMenuOpen(false));
-	});
+	renderTheme();
 </script>
+
+<style>
+	.site-header { border-bottom: 1px solid var(--color-border); }
+	.header-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; }
+	.site-name { color: var(--color-text); font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+	.menu { position: static; }
+
+	.menu-trigger { position: fixed; z-index: 12; top: 1.35rem; right: max(var(--page-gutter), calc((100vw - var(--content-width)) / 2)); display: grid; place-items: center; padding: .5rem; border: 0; background: transparent; color: var(--color-text); cursor: pointer; }
+	.menu-toggle-icon { position: relative; display: block; width: 1.45rem; height: 1.2rem; }
+	.menu-toggle-icon i { position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; transition: top .35s cubic-bezier(.7,0,.2,1), transform .35s cubic-bezier(.7,0,.2,1), width .35s ease; }
+	.menu-toggle-icon i:nth-child(1) { top: .1rem; }
+	.menu-toggle-icon i:nth-child(2) { top: .58rem; }
+	.menu-toggle-icon i:nth-child(3) { top: 1.06rem; }
+	.menu.is-open .menu-toggle-icon i:nth-child(1) { top: .58rem; transform: rotate(45deg); }
+	.menu.is-open .menu-toggle-icon i:nth-child(2) { width: 0; }
+	.menu.is-open .menu-toggle-icon i:nth-child(3) { top: .58rem; transform: rotate(-45deg); }
+
+	.menu-links { position: fixed; z-index: 10; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(.75rem, 2.5vh, 1.5rem); padding: 6rem max(10vw, var(--page-gutter)); overflow-y: auto; background: var(--color-menu-background); color: var(--color-menu-text); font-family: Arial, "Helvetica Neue", sans-serif; visibility: hidden; transform: translateX(100%); transition: transform .6s cubic-bezier(.77,0,.18,1), visibility 0s linear .6s; }
+	.menu.is-open .menu-links { visibility: visible; transform: translateX(0); transition: transform .6s cubic-bezier(.77,0,.18,1), visibility 0s; }
+	.menu-item { display: flex; align-items: center; justify-content: space-between; width: min(100%, 58rem); margin-inline: auto; padding: .25rem 0; border: 0; border-bottom: 1px solid var(--color-menu-border); background: transparent; color: var(--color-menu-text); text-align: left; cursor: pointer; }
+	.menu-item:hover { color: var(--color-muted); }
+	.menu-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+	.menu-copy strong { font-size: clamp(2.4rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; }
+	.menu-copy small { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 400; letter-spacing: .08em; }
+	.menu-arrow { font-size: 1.5rem; }
+
+	@media (max-width: 36rem) {
+		.menu-trigger { top: 1.2rem; }
+		.menu-links { padding-inline: 1.5rem; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.menu-links, .menu-toggle-icon i { transition-duration: .01ms; }
+	}
+</style>

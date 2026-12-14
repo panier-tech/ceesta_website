@@ -1,8 +1,7 @@
 ---
 title: "ゲーミングfastfetchを作ろう！"
 description: "OSのロゴを3D回転させながらレインボーに光らせるシェルスクリプトを作成する。"
-pubDate: 2026-12-04
-order: 2
+date: 2026-12-04
 tags:
   - Shell
 draft: false
@@ -25,7 +24,7 @@ fastfetchバージョン 2.71.0 以降では、ロゴを3D回転させる機能�
 https://github.com/panier-tech/gaming-fastfetch
 
 完成品
-![ゲーミングFastfetch 完成品](/videos/articles/gaming-fastfetch/gaming-fastfetch-video.mp4)
+![ゲーミングFastfetch 完成品](./gaming-fastfetch-video.mp4)
 
 ## 環境
 今回の私の環境は以下の通りです。

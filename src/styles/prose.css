@@ -1,0 +1,17 @@
+/* Markdown から生成される記事本文のスタイル */
+.prose { overflow-wrap: anywhere; }
+.prose img { display: block; margin-inline: auto; }
+.prose video { display: block; width: 100%; height: auto; margin: 1.5rem 0; }
+
+.prose pre { overflow-x: auto; padding: 1rem; background: var(--color-code-background); color: var(--color-code-text); font-size: .9em; line-height: 1.6; }
+.prose :not(pre) > code { padding: .12em .3em; background: var(--color-code-background); }
+
+/* コピーボタンは plugins/shiki-copy-button.ts がビルド時に挿入する */
+.prose pre.copyable-code { position: relative; padding-right: 5.5rem; }
+.copy-code { position: absolute; top: .5rem; right: .5rem; opacity: 0; padding: .2rem .5rem; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-text); font-size: .8rem; cursor: pointer; transition: opacity .12s ease; }
+.copyable-code:hover .copy-code, .copyable-code:focus-within .copy-code { opacity: 1; }
+
+.prose blockquote { margin-inline: 0; padding-left: 1rem; border-left: 2px solid var(--color-border); color: var(--color-muted); }
+
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: .45rem .7rem; border: 1px solid var(--color-border); text-align: left; }

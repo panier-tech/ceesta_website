@@ -1,8 +1,7 @@
 ---
 title: "Artix Linuxというものが存在する話"
 description: "systemdに依存しないArch Linux系ディストリビューション、Artix Linuxの紹介"
-pubDate: 2026-12-02
-order: 4
+date: 2026-12-02
 tags:
   - Linux
   - Artix Linux
